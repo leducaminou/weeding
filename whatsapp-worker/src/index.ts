@@ -251,12 +251,12 @@ async function handleConnectionUpdate(
     await prisma.whatsAppAuthKey.deleteMany({ where: { sessionId } });
     await updateConfig({
       isConnected: false,
-      connectionStatus: "DISCONNECTED",
+      connectionStatus: "CONNECTING",
       connectedPhone: null,
       qr: null,
-      lastError:
-        "La session Baileys est invalide. Les identifiants ont été réinitialisés ; générez un nouveau QR code.",
+      lastError: null,
     });
+    scheduleReconnect(0);
     return;
   }
 
